@@ -11,7 +11,8 @@ namespace E_Commerce.Domain.Entities.Orders
             ICollection<OrderItem> items,
             OrderAddress shipToAddress,
             DeliveryMethod deliveryMethod,
-            decimal subTotal)
+            decimal subTotal,
+            string paymentIntentId)
         {
             BuyerEmail = buyerEmail;
             Items = items;
@@ -19,22 +20,21 @@ namespace E_Commerce.Domain.Entities.Orders
             DeliveryMethod = deliveryMethod;
             DeliveryMethodId = deliveryMethod.Id;
             SubTotal = subTotal;
+            PaymentIntentId = paymentIntentId;
         }
 
+        public string PaymentIntentId { get; private set; } = default!;
         public string BuyerEmail { get; private set; } = default!;
         public DateTimeOffset OrderDate { get; private set; } = DateTimeOffset.UtcNow;
         public ICollection<OrderItem> Items { get; private set; } = [];
         public OrderAddress ShipToAddress { get; private set; } = default!;
         public DeliveryMethod DeliveryMethod { get; private set; } = default!;
         public int DeliveryMethodId { get; private set; }
-        public OrderStatus Status { get; private set; } = OrderStatus.Pending;
+        public OrderStatus Status { get; set; } = OrderStatus.Pending;
         public decimal SubTotal { get; private set; }
-        public string PaymentIntentId { get; private set; } = string.Empty;
 
         public decimal GetTotal() => SubTotal + (DeliveryMethod?.Cost ?? 0m);
 
-        public void MarkPaymentReceived() => Status = OrderStatus.PaymentReceived;
-        public void MarkPaymentFailed() => Status = OrderStatus.PaymentFailed;
     }
 
 }

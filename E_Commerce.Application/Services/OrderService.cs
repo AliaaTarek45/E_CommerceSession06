@@ -28,6 +28,8 @@ namespace E_Commerce.Application.Services
 
             var orderRepo = unitOfWork.GetRepository<Order, Guid>();
             var productRepo = unitOfWork.GetRepository<Product, int>();
+            var existingOrder = await orderRepo.GetByIdAsync(new PaymentIntentSpec(basket.PaymentIntentId), cancellationToken);
+            if (existingOrder is not null) orderRepo.Remove(existingOrder);
 
             var productIds = basket.Items.Select(i => i.Id).ToHashSet();
             var products = (await productRepo.GetAllAsync(new ProductsWithIdsSpecifications(productIds), cancellationToken)).ToDictionary(x => x.Id);
@@ -58,7 +60,7 @@ namespace E_Commerce.Application.Services
                 return Result<OrderToReturnDto>.Fail(Error.NotFound("Delivery Method Not Found", $"DeliveryMethod With Id {orderDto.DeliveryMethodId} Is Not Found "));
 
             var subTotal = orderItems.Sum(x => x.Quantity * x.Price);
-            var order = new Order(email, orderItems, orderAddress, deliveryMethod, subTotal);
+            var order = new Order(email, orderItems, orderAddress, deliveryMethod, subTotal, basket.PaymentIntentId);
 
             orderRepo.Add(order);
             var result = await unitOfWork.SaveChangesAsync(cancellationToken);
