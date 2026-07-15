@@ -10,7 +10,7 @@ namespace E_Commerce.Infrastructure.Payments
     {
         private readonly PaymentIntentService _paymentIntentService = new();
 
-        public StripePaymentGateway(IOptions<StripeSettings> options)
+        public StripePaymentGateway(IOptions<PaymentGatewaySettings> options)
         {
             StripeConfiguration.ApiKey = options.Value.SecretKey;
         }

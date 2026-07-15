@@ -15,13 +15,13 @@ namespace E_Commerce.Application.Services
         private readonly IBasketRepository _basketRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IPaymentGateway _paymentGateway;
-        private readonly StripeSettings _stripe;
+        private readonly PaymentGatewaySettings _stripe;
         private readonly IMapper _mapper;
 
         public PaymentService(IBasketRepository basketRepository,
     IUnitOfWork unitOfWork,
     IPaymentGateway paymentGateway,
-    IOptions<StripeSettings> stripeSettings,
+    IOptions<PaymentGatewaySettings> stripeSettings,
     IMapper mapper)
         {
             _basketRepository = basketRepository;
@@ -81,7 +81,6 @@ namespace E_Commerce.Application.Services
 
             if (order == null)
                 return;
-
             order.Status = OrderStatus.PaymentReceived;
 
             await _unitOfWork.SaveChangesAsync();
@@ -102,7 +101,7 @@ namespace E_Commerce.Application.Services
         }
     }
 
-    public class StripeSettings
+    public class PaymentGatewaySettings
     {
         public string SecretKey { get; set; } = default!;
         public string DefaultCurrency { get; set; } = "USD";

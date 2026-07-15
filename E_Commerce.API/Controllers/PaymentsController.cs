@@ -11,8 +11,8 @@ namespace E_Commerce.API.Controllers
     public class PaymentsController : ApiBaseController
     {
         private readonly IPaymentService _paymentService;
-        private readonly StripeSettings _stripeSettings;
-        public PaymentsController(IPaymentService paymentService, IOptions<StripeSettings> options)
+        private readonly PaymentGatewaySettings _stripeSettings;
+        public PaymentsController(IPaymentService paymentService, IOptions<PaymentGatewaySettings> options)
         {
             _paymentService = paymentService;
             _stripeSettings = options.Value;
